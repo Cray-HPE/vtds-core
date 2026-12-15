@@ -5,14 +5,14 @@ The core implementation of the vTDS virtual cluster tool.
 
 The vTDS core is the top-level driving mechanism that uses vTDS layer
 implementations and system configuration overlays to construct a
-virtual Test and Development System (vTDS) cluster and deploy an
-application on that cluster. The vTDS architecture defines a provider
-and application independent way to deploy and manage vTDS instances to
+Virtual Test Development System (vTDS) cluster and deploy an
+application on that cluster. The vTDS architecture defines a provider-
+and application-independent way to deploy and manage vTDS instances to
 support a variety of site and application development activities. The
 architecture achieves this by defining a layered model of both
 implementation and configuration and allowing layer implementations to
 be mixed and matched (with appropriate configuration) as needed by the
-user based on the user suplied configuration overlays.
+user based on the user-supplied configuration overlays.
 
 ## Getting started with vTDS
 
@@ -24,7 +24,7 @@ instructions here do not cover setting up a provider or configuring a
 platform, cluster or application layer. These instructions do,
 however, bring the reader to the point where the `vtds` command is
 installed and can be used to run all of the `vtds` commands against a
-stack of mock layer implementations using a the base configuration of
+stack of mock layer implementations using the base configuration of
 each mock layer as the minimal configuration. This should allow
 validation that the vTDS Core has been properly installed and a chance
 to become familiar with the Core configuration and configuration
@@ -43,7 +43,7 @@ varies from platform to platform, so this guide does not cover Python installati
 
 Once Python3 is installed, you will need a Python Virtual Environment, 'venv',
 from which to install and run the vTDS Core. To set this up,
-pick file system path to the directory where you want to place your
+pick a file system path to the directory where you want to place your
 virtual environment and create it using the `python3 -m venv`
 command. For example, to place your virtual environment in your home
 directory under a `venv` directory use the following:
@@ -61,7 +61,7 @@ $ source ~/venv/bin/activate
 ```
 
 Do this in any shell window you want to run inside the virtual
-envirnoment. To leave the virtual environment, the command is
+environment. To leave the virtual environment, the command is
 `deactivate`.
 
 ### Installing vTDS Core
@@ -84,19 +84,19 @@ implementations.
 #### The vTDS Cluster Directory
 
 A vTDS system is deployed from a directory containing an optional vTDS
-Core Configuration file and a vTDS generated build tree. The minimum
+Core Configuration file and a vTDS-generated build tree. The minimum
 directory is simply an empty directory from which you will run your
 `vtds` commands. After you run the first `vtds` command in that
 directory it will contain a directory called `vtds-build` which
-contains vTDS generated content pertaining to your cluster. If you
+contains vTDS-generated content pertaining to your cluster. If you
 manage more than one cluster, simply create more directories.
 
 For the sake of continuing the example, make a directory called
-`~/myvtds` and chdir to it:
+`~/myvtds` and cd to it:
 
 ```
 $ mkdir ~/myvtds
-$ chdir ~/myvtds
+$ cd ~/myvtds
 ```
 
 From there you can run `vtds` commands. Since there is no Core
@@ -134,7 +134,7 @@ remote: Compressing objects: 100% (23/23), done.
 remote: Total 389 (delta 15), reused 13 (delta 9), pack-reused 356 (from 1)
 Receiving objects: 100% (389/389), 57.42 KiB | 980.00 KiB/s, done.
 Resolving deltas: 100% (186/186), done.
-$ cp /tmp/vtds-configs/core-configs/vtds-mock.yaml ~/myvtds/config.yaml 
+$ cp /tmp/vtds-configs/core-configs/vtds-mock.yaml ~/myvtds/config.yaml
 
 ```
 
@@ -280,14 +280,14 @@ The Provider layer defines the resources that are available from a
 given hosting provider (for example, Google Cloud Platform or
 GreenLake(r)) on which the vTDS cluster is to be deployed. This
 includes things like customer billing information, project
-information, including naming within the provider's name space, and
-and provider level network (Blade Interconnect) and host (Virtual
+information, including naming within the provider's namespace, and
+provider-level network (Blade Interconnect) and host (Virtual
 Blade) information. This creates the basic topology of the platform on
 which the vTDS system will be built.
 
 The Platform layer configures and populates the environment on
-Virtual Blades to support the cluster and applicaiton layers. It is
-primarily concerned with Virtual Blade OS specific installation of
+Virtual Blades to support the cluster and application layers. It is
+primarily concerned with Virtual Blade OS-specific installation of
 supporting services and packages and configuration of the Virtual
 Blade OS.
 
@@ -316,7 +316,7 @@ configuration and leaving the other layer configurations unchanged.
 ## The vTDS Core
 
 The vTDS Core has two functions. First, it constructs the stack of
-layer implementaitons used to manage a particular vTDS and a vTDS
+layer implementations used to manage a particular vTDS and a vTDS
 Configuration that matches the vTDS to be managed. These two
 activities are driven by the Core Configuration which specifies the
 set of Layer implementations to assemble and the list of configuration
@@ -338,7 +338,7 @@ The `validate` action runs a validation pass over the final vTDS
 Configuration. The `deploy` action causes the vTDS cluster to be
 deployed. The `remove` action tears down the vTDS cluster, releasing
 all provider resources used by the cluster. The `show_config` action
-collates the final vTDS Configuration an prints it on standard
+collates the final vTDS Configuration and prints it on standard
 output. This allows the user to see exactly what configuration is
 being used for the vTDS cluster. The `base_config` action displays the
 base configuration for all of the selected layer configurations, along

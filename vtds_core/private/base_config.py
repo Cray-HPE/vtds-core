@@ -44,7 +44,7 @@ from vtds_base import (
 from .common import CoreCommon
 
 USAGE_MSG = """
-Usage: vtds [CORE-OPTIONS] base-config [OPTIONS]
+Usage: vtds [CORE-OPTIONS] base_config [OPTIONS]
 
 Where:
     CORE_OPTIONS are the options to the vTDS core, not described here. To
